@@ -1,0 +1,34 @@
+# Backend Python dependencies (Python 3.12). Exact versions are pinned so that saved
+# models (joblib files) load with the same scikit-learn version that created them.
+# Install inside the project venv:   pip install -r backend/requirements.txt
+# Their own dependencies (starlette, anyio, argon2-cffi, dnspython, ...) are installed automatically.
+
+# --- data and machine learning ---
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
+scikit-learn==1.9.1
+joblib==1.6.0
+
+# --- validation ---
+pydantic==2.14.4
+
+# --- analysis notebooks ---
+matplotlib==3.11.2
+seaborn==0.13.2
+ipykernel==7.4.0
+
+# --- API (Phase 4) ---
+fastapi==0.165.1
+uvicorn==0.55.0
+pymongo==4.20.2
+PyJWT==2.15.1
+pwdlib[argon2]==0.4.2
+pydantic-settings==2.16.4
+python-multipart==0.0.34
+email-validator==2.4.0
+
+# --- testing ---
+pytest==9.2.0
+httpx==0.29.0
+mongomock==4.3.0

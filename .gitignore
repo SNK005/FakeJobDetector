@@ -1,0 +1,48 @@
+# ---------- Python ----------
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+
+# ---------- Dataset and generated data ----------
+*.zip
+**/data/raw/*.csv
+**/data/raw/*.parquet
+backend/data/interim/
+backend/data/processed/*
+!backend/data/processed/splits.csv
+backend/logs/
+
+# ---------- Model artifacts ----------
+# Required model and evaluation artifacts are intentionally tracked.
+
+# ---------- Private academic and development materials ----------
+docs/
+backend/notebooks/
+frontend/AGENTS.md
+
+# ---------- Secrets ----------
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+kaggle.json
+*.pem
+*.key
+
+# ---------- Node / Next.js ----------
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# ---------- Editors / OS ----------
+.DS_Store
+Thumbs.db
+~$*

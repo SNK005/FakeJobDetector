@@ -1,0 +1,37 @@
+{
+  "dataset": "Real or Fake? Fake Job Posting Prediction",
+  "source_url": "https://www.kaggle.com/datasets/shivamb/real-or-fake-fake-jobposting-prediction",
+  "file": "fake_job_postings.csv",
+  "version": "v1",
+  "sha256": "59253295129d8b6a27607f9904f7d4ddf4dbb0ee35e079c7eb51b58b5e62bf60",
+  "size_bytes": 50061601,
+  "rows": 17880,
+  "columns": 18,
+  "column_names": [
+    "job_id",
+    "title",
+    "location",
+    "department",
+    "salary_range",
+    "company_profile",
+    "description",
+    "requirements",
+    "benefits",
+    "telecommuting",
+    "has_company_logo",
+    "has_questions",
+    "employment_type",
+    "required_experience",
+    "required_education",
+    "industry",
+    "function",
+    "fraudulent"
+  ],
+  "class_counts": {
+    "0": 17014,
+    "1": 866
+  },
+  "missing_cells": 70106,
+  "first_recorded_utc": "2026-12-04T17:56:56+00:00",
+  "last_verified_utc": "2026-12-04T18:06:17+00:00"
+}

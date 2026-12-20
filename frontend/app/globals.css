@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------------------------------
+   Design tokens: dark graphite + electric lime + metallic grey.
+   Lime (primary) is reserved for primary actions, active states, focus and key highlights.
+   Risk colours stay semantic: fraud = coral red, genuine = mint green, uncertain = amber.
+   ------------------------------------------------------------------------------------------ */
+@theme {
+  --color-background: #090d0b;
+  --color-surface: #101713;
+  --color-card: #101713;
+  --color-elevated: #18211b;
+  --color-muted: #18211b;
+  --color-input: #0c120e;
+  --color-border: #29352d;
+  --color-border-strong: #3a4a3f;
+
+  --color-foreground: #f1f5ef;
+  --color-muted-foreground: #a0aaa2;
+  --color-subtle: #78837b;
+  --color-metal: #b8c2bb;
+
+  --color-primary: #b9ff39;
+  --color-primary-hover: #d5ff80;
+  --color-primary-foreground: #0b1206;
+  --color-primary-glow: rgba(185, 255, 57, 0.15);
+
+  --color-fraud: #ff6b7d;
+  --color-danger: #c83a4e;
+  --color-genuine: #4fe3a1;
+  --color-warning: #f5bd4f;
+  --color-info: #9cc3ff;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --shadow-glow: 0 0 0 1px rgba(185, 255, 57, 0.35), 0 10px 40px -12px rgba(185, 255, 57, 0.55);
+  --shadow-panel: 0 1px 0 0 rgba(255, 255, 255, 0.04) inset, 0 24px 60px -32px rgba(0, 0, 0, 0.8);
+
+  --animate-drift: drift 18s ease-in-out infinite;
+  --animate-pulse-soft: pulse-soft 6s ease-in-out infinite;
+
+  @keyframes drift {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -12px, 0); }
+  }
+  @keyframes pulse-soft {
+    0%, 100% { opacity: 0.55; }
+    50% { opacity: 0.9; }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark; /* native selects, checkboxes and scrollbars render dark */
+  background: var(--color-background);
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: rgba(185, 255, 57, 0.3);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+select option {
+  background: var(--color-elevated);
+  color: var(--color-foreground);
+}
+
+/* ---------- Decorative utilities ---------- */
+
+/* Fine technical grid, faded out towards the edges. */
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(241, 245, 239, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(241, 245, 239, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+@utility mask-fade-b {
+  mask-image: linear-gradient(to bottom, black 0%, black 40%, transparent 100%);
+}
+
+@utility mask-radial {
+  mask-image: radial-gradient(ellipse at center, black 0%, black 30%, transparent 72%);
+}
+
+/* Lime-to-pale gradient text for key words in headings. */
+@utility text-gradient-lime {
+  background-image: linear-gradient(100deg, #d5ff80 0%, #b9ff39 45%, #e9ffc4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Metallic grey gradient text for secondary heading lines. */
+@utility text-gradient-metal {
+  background-image: linear-gradient(180deg, #f1f5ef 0%, #a0aaa2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Hairline that glows lime in the middle (section dividers, card tops). */
+@utility hairline-lime {
+  background-image: linear-gradient(90deg, transparent, rgba(185, 255, 57, 0.55), transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .text-gradient-lime,
+  .text-gradient-metal {
+    color: CanvasText;
+    background: none;
+  }
+}

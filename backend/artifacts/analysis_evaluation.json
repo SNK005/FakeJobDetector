@@ -1,0 +1,185 @@
+{
+  "created_at": "2026-12-06T17:20:59+00:00",
+  "test_postings": 3519,
+  "test_fraudulent": 171,
+  "threshold": 0.4711686633692016,
+  "risk_bands": {
+    "definition": {
+      "low": "p < 0.2",
+      "uncertain": "0.2 <= p < threshold",
+      "high": "p >= threshold"
+    },
+    "label_and_risk_consistent": true,
+    "bands": {
+      "low": {
+        "postings": 3331,
+        "fraudulent": 44,
+        "genuine": 3287,
+        "fraud_rate": 0.0132,
+        "share_of_all_fraud": 0.2573,
+        "share_of_postings": 0.9466
+      },
+      "uncertain": {
+        "postings": 77,
+        "fraudulent": 31,
+        "genuine": 46,
+        "fraud_rate": 0.4026,
+        "share_of_all_fraud": 0.1813,
+        "share_of_postings": 0.0219
+      },
+      "high": {
+        "postings": 111,
+        "fraudulent": 96,
+        "genuine": 15,
+        "fraud_rate": 0.8649,
+        "share_of_all_fraud": 0.5614,
+        "share_of_postings": 0.0315
+      }
+    }
+  },
+  "rules": {
+    "version": "rules-v1",
+    "fields": [
+      "title",
+      "company_profile",
+      "description",
+      "requirements",
+      "benefits"
+    ],
+    "summary": {
+      "any_warning": {
+        "fraud": 6,
+        "fraud_rate": 0.0351,
+        "genuine": 15,
+        "genuine_rate": 0.0045
+      },
+      "manual_review_flag": {
+        "fraud": 0,
+        "fraud_rate": 0.0,
+        "genuine": 6,
+        "genuine_rate": 0.0018,
+        "precision": 0.0
+      },
+      "model_missed_fraud": {
+        "count": 75,
+        "with_manual_review_flag": 0,
+        "with_any_warning": 4
+      },
+      "flag_by_risk_level": {
+        "low": {
+          "not_flagged": 3325,
+          "flagged": 6
+        },
+        "uncertain": {
+          "not_flagged": 77
+        },
+        "high": {
+          "not_flagged": 111
+        }
+      }
+    },
+    "per_rule": {
+      "named_fee": {
+        "category": "payment_request",
+        "severity": "high",
+        "fraud_hits": 0,
+        "fraud_rate": 0.0,
+        "genuine_hits": 0,
+        "genuine_rate": 0.0
+      },
+      "upfront_payment": {
+        "category": "payment_request",
+        "severity": "high",
+        "fraud_hits": 0,
+        "fraud_rate": 0.0,
+        "genuine_hits": 0,
+        "genuine_rate": 0.0
+      },
+      "purchase_required": {
+        "category": "payment_request",
+        "severity": "medium",
+        "fraud_hits": 0,
+        "fraud_rate": 0.0,
+        "genuine_hits": 0,
+        "genuine_rate": 0.0
+      },
+      "bank_details": {
+        "category": "financial_details",
+        "severity": "high",
+        "fraud_hits": 0,
+        "fraud_rate": 0.0,
+        "genuine_hits": 0,
+        "genuine_rate": 0.0
+      },
+      "bank_account_mention": {
+        "category": "financial_details",
+        "severity": "medium",
+        "fraud_hits": 1,
+        "fraud_rate": 0.0058,
+        "genuine_hits": 5,
+        "genuine_rate": 0.0015
+      },
+      "money_transfer": {
+        "category": "money_handling",
+        "severity": "high",
+        "fraud_hits": 0,
+        "fraud_rate": 0.0,
+        "genuine_hits": 4,
+        "genuine_rate": 0.0012
+      },
+      "cheque_handling": {
+        "category": "money_handling",
+        "severity": "high",
+        "fraud_hits": 0,
+        "fraud_rate": 0.0,
+        "genuine_hits": 0,
+        "genuine_rate": 0.0
+      },
+      "identity_documents": {
+        "category": "identity_data",
+        "severity": "high",
+        "fraud_hits": 0,
+        "fraud_rate": 0.0,
+        "genuine_hits": 2,
+        "genuine_rate": 0.0006
+      },
+      "messaging_app": {
+        "category": "contact_method",
+        "severity": "medium",
+        "fraud_hits": 0,
+        "fraud_rate": 0.0,
+        "genuine_hits": 3,
+        "genuine_rate": 0.0009
+      },
+      "personal_email": {
+        "category": "contact_method",
+        "severity": "medium",
+        "fraud_hits": 0,
+        "fraud_rate": 0.0,
+        "genuine_hits": 0,
+        "genuine_rate": 0.0
+      },
+      "no_interview": {
+        "category": "unrealistic_offer",
+        "severity": "medium",
+        "fraud_hits": 0,
+        "fraud_rate": 0.0,
+        "genuine_hits": 0,
+        "genuine_rate": 0.0
+      },
+      "income_promise": {
+        "category": "unrealistic_offer",
+        "severity": "medium",
+        "fraud_hits": 5,
+        "fraud_rate": 0.0292,
+        "genuine_hits": 1,
+        "genuine_rate": 0.0003
+      }
+    }
+  },
+  "notes": [
+    "Bands and rules were fixed before this evaluation and were not tuned on these results.",
+    "The raw dataset replaces e-mail addresses and links with placeholders, so the personal_email rule cannot match in this data.",
+    "The test set is one company-grouped fold (fold 3) with 4.86% fraudulent postings."
+  ]
+}
