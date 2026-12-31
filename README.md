@@ -136,8 +136,8 @@ Install the following before running the application:
 ### 1. Clone the Repository
 
 ```bash
-git clone YOUR_REPOSITORY_URL
-cd FakeJobDetection
+git clone https://github.com/SNK005/FakeJobDetector.git
+cd FakeJobDetector
 ```
 
 Replace `YOUR_REPOSITORY_URL` with the actual GitHub repository URL.
