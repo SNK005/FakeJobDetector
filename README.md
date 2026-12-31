@@ -270,13 +270,12 @@ The raw dataset is not included in this repository. The trained model and requir
 
 ## Deployment
 
-The application deployment architecture uses:
+The application deployment architecture will use this in the future:
 
 - **Frontend:** Vercel
 - **Backend:** Render
 - **Database:** MongoDB Atlas
 
-Deployment environment variables must be configured through the respective hosting dashboards. Do not upload local environment files.
 
 ## Security Considerations
 
